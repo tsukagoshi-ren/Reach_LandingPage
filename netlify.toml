@@ -1,0 +1,72 @@
+# Netlify設定ファイル
+
+[build]
+  # ビルドコマンド（静的サイトなので不要）
+  command = "echo 'No build needed'"
+  
+  # 公開ディレクトリ
+  publish = "."
+  
+  # Functions ディレクトリ
+  functions = "netlify/functions"
+
+[build.environment]
+  # Node.jsバージョン
+  NODE_VERSION = "18"
+
+# ヘッダー設定
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-XSS-Protection = "1; mode=block"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+
+# キャッシュ設定
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/*.css"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/*.js"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# リダイレクト設定（必要に応じて）
+[[redirects]]
+  from = "/api/*"
+  to = "/.netlify/functions/:splat"
+  status = 200
+
+# 404ページ
+[[redirects]]
+  from = "/*"
+  to = "/404.html"
+  status = 404
+
+# Functions設定
+[functions]
+  # 外部のnode_modulesを含める
+  external_node_modules = ["@notionhq/client"]
+  
+  # タイムアウト設定（秒）
+  timeout = 10
+
+# 環境変数（本番環境ではNetlifyのUIで設定）
+[context.production.environment]
+  # これらは例です。実際の値はNetlifyのUIで設定してください
+  # NOTION_API_KEY = "secret_xxx"
+  # ALLOWED_DATABASE_IDS = "database_id_1,database_id_2"
+
+[context.deploy-preview.environment]
+  # デプロイプレビュー用の環境変数
+
+[context.branch-deploy.environment]
+  # ブランチデプロイ用の環境変数

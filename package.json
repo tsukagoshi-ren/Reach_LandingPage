@@ -1,0 +1,25 @@
+{
+  "name": "reach-lp-netlify",
+  "version": "1.0.0",
+  "description": "Reach Landing Page with Notion integration for Netlify",
+  "main": "index.html",
+  "scripts": {
+    "dev": "netlify dev",
+    "build": "echo 'No build needed for static site'",
+    "deploy": "netlify deploy --prod"
+  },
+  "keywords": [
+    "landing-page",
+    "notion",
+    "netlify",
+    "serverless"
+  ],
+  "author": "Reach Project",
+  "license": "MIT",
+  "dependencies": {
+    "@notionhq/client": "^2.2.14"
+  },
+  "devDependencies": {
+    "netlify-cli": "^17.10.1"
+  }
+}
