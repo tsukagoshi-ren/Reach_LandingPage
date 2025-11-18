@@ -39,6 +39,22 @@ nav {
     gap: 1rem
 }
 
+.brand {
+    display: flex;
+    align-items: center;
+}
+
+.logo {
+    height: 40px;
+    width: auto;
+    display: block;
+    transition: opacity 0.3s ease;
+}
+
+.logo:hover {
+    opacity: 0.8;
+}
+
 .nav-links {
     display: flex;
     gap: 1rem
