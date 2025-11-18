@@ -10,7 +10,7 @@ class NotionNewsManager {
         // プロキシサーバーやバックエンドAPIを経由することを推奨します
         this.config = {
             // Notion Integration Token (読み取り専用を推奨)
-            apiKey: 'YOUR_NOTION_API_KEY', // ここに実際のAPIキーを設定
+            apiKey: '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', // ここに実際のAPIキーを設定
 
             // NotionデータベースのID
             databaseId: 'News-Database-2af5cd8cf06f80b5bb42fc72c87ef61d', // ここにデータベースIDを設定
