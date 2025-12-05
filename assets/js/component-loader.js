@@ -10,7 +10,8 @@ class ComponentLoader {
             { name: 'header', target: '#header-container' },
             { name: 'hero', target: '#hero-container' },
             { name: 'features', target: '#features-container' },
-            { name: 'news', target: '#news-container-wrapper' },
+            { name: 'announcements', target: '#announcements-container-wrapper' },
+            { name: 'newsletter', target: '#newsletter-container-wrapper' },
             { name: 'about', target: '#about-container' },
             { name: 'contact', target: '#contact-container' },
             { name: 'footer', target: '#footer-container' }

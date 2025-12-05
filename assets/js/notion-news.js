@@ -10,17 +10,17 @@ class NotionNewsManager {
         // プロキシサーバーやバックエンドAPIを経由することを推奨します
         this.config = {
             // Notion Integration Token (読み取り専用を推奨)
-            apiKey: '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', // ここに実際のAPIキーを設定
-
+            apiKey: 'YOUR_NOTION_API_KEY', // ここに実際のAPIキーを設定
+            
             // NotionデータベースのID
-            databaseId: 'News-Database-2af5cd8cf06f80b5bb42fc72c87ef61d', // ここにデータベースIDを設定
-
+            databaseId: 'YOUR_DATABASE_ID', // ここにデータベースIDを設定
+            
             // プロキシエンドポイント（セキュリティ対策として推奨）
             proxyUrl: '/api/notion-proxy', // バックエンドのプロキシURL
-
+            
             // 直接APIを使う場合（開発環境のみ）
             directApiUrl: 'https://api.notion.com/v1',
-
+            
             // 使用するモード ('proxy' または 'direct')
             mode: 'proxy' // 本番環境では必ず 'proxy' を使用
         };
@@ -37,7 +37,7 @@ class NotionNewsManager {
         this.newsContainer = document.getElementById('news-container');
         this.loadingElement = document.getElementById('news-loading');
         this.errorElement = document.getElementById('news-error');
-
+        
         if (this.newsContainer) {
             this.loadNews();
         }
@@ -143,7 +143,7 @@ class NotionNewsManager {
 
         return data.results.map(page => {
             const properties = page.properties;
-
+            
             return {
                 id: page.id,
                 title: this.getPropertyValue(properties.Title || properties.Name),
@@ -167,22 +167,22 @@ class NotionNewsManager {
             case 'title':
             case 'rich_text':
                 return property[property.type]?.[0]?.plain_text || '';
-
+            
             case 'select':
                 return property.select?.name || '';
-
+            
             case 'multi_select':
                 return property.multi_select?.map(item => item.name) || [];
-
+            
             case 'date':
                 return property.date?.start || null;
-
+            
             case 'checkbox':
                 return property.checkbox || false;
-
+            
             case 'url':
                 return property.url || '';
-
+            
             default:
                 return null;
         }
@@ -197,7 +197,7 @@ class NotionNewsManager {
         try {
             // モックデータ（Notion APIが設定されていない場合のフォールバック）
             let newsData;
-
+            
             if (this.config.apiKey === 'YOUR_NOTION_API_KEY') {
                 // APIキーが設定されていない場合はモックデータを使用
                 newsData = this.getMockData();
@@ -289,7 +289,7 @@ class NotionNewsManager {
 
         const newsHTML = newsData.map(news => this.createNewsItem(news)).join('');
         this.newsContainer.innerHTML = newsHTML;
-
+        
         this.hideLoading();
         this.showContainer();
         this.attachEventListeners();
@@ -302,11 +302,11 @@ class NotionNewsManager {
         const formattedDate = this.formatDate(news.date);
         const categoryClass = news.category ? news.category.toLowerCase() : 'update';
         const featuredClass = news.featured ? 'featured' : '';
-
-        const tagsHTML = news.tags && news.tags.length > 0
+        
+        const tagsHTML = news.tags && news.tags.length > 0 
             ? `<div class="news-tags">
                 ${news.tags.map(tag => `<span class="news-tag">#${tag}</span>`).join('')}
-               </div>`
+               </div>` 
             : '';
 
         return `
@@ -341,12 +341,12 @@ class NotionNewsManager {
      */
     formatDate(dateString) {
         if (!dateString) return '';
-
+        
         const date = new Date(dateString);
         const year = date.getFullYear();
         const month = String(date.getMonth() + 1).padStart(2, '0');
         const day = String(date.getDate()).padStart(2, '0');
-
+        
         return `${year}.${month}.${day}`;
     }
 
