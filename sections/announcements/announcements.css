@@ -1,0 +1,117 @@
+/**
+ * お知らせセクションのスタイル
+ * 表示内容：日付とタイトルのシンプルなリスト
+ * 場所：会社特徴の下
+ */
+
+.announcements {
+    padding: 5rem 0;
+    background: white;
+}
+
+.announcements-list {
+    max-width: 800px;
+    margin: 0 auto;
+    background: var(--card);
+    border-radius: 12px;
+    padding: 1.5rem;
+    border: 1px solid #eef2f6;
+}
+
+.announcement-item,
+.announcement-link {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem;
+    border-bottom: 1px solid #eef2f6;
+    transition: background 0.2s ease;
+    text-decoration: none;
+    color: inherit;
+}
+
+.announcement-item:last-child,
+.announcement-link:last-child {
+    border-bottom: none;
+}
+
+.announcement-link:hover {
+    background: #f8f9fa;
+    border-radius: 8px;
+}
+
+.announcement-date {
+    font-size: 0.875rem;
+    color: var(--muted);
+    min-width: 100px;
+    font-family: 'Courier New', monospace;
+}
+
+.announcement-title {
+    flex: 1;
+    font-size: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.link-icon {
+    font-size: 0.75rem;
+    opacity: 0.6;
+}
+
+.badge {
+    display: inline-block;
+    padding: 0.2rem 0.5rem;
+    background: var(--accent);
+    color: white;
+    font-size: 0.7rem;
+    border-radius: 12px;
+    font-weight: 600;
+}
+
+/* ローディング */
+.loading-spinner {
+    text-align: center;
+    padding: 2rem;
+}
+
+.spinner {
+    width: 32px;
+    height: 32px;
+    margin: 0 auto 0.5rem;
+    border: 3px solid #f3f4f6;
+    border-top-color: var(--accent);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* エラー表示 */
+.no-data {
+    text-align: center;
+    color: var(--muted);
+    padding: 2rem;
+    font-size: 0.95rem;
+}
+
+/* レスポンシブ対応 */
+@media (max-width: 768px) {
+    .announcements {
+        padding: 3rem 1rem;
+    }
+    
+    .announcement-item,
+    .announcement-link {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.25rem;
+    }
+    
+    .announcement-date {
+        min-width: auto;
+    }
+}
