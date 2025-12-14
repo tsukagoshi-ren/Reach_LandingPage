@@ -43,7 +43,7 @@ exports.handler = async (event, context) => {
 
         // 環境変数から許可されたデータベースIDを取得
         const allowedDatabases = process.env.ALLOWED_DATABASE_IDS?.split(',') || [];
-        
+
         // セキュリティチェック：許可されたデータベースのみアクセス可能
         if (!allowedDatabases.includes(databaseId)) {
             return {
@@ -61,9 +61,9 @@ exports.handler = async (event, context) => {
                 response = await notion.databases.query({
                     database_id: databaseId,
                     filter: {
-                        property: 'Status',
-                        select: {
-                            equals: 'Published'
+                        property: 'Published',
+                        checkbox: {
+                            equals: true
                         }
                     },
                     sorts: [
@@ -104,12 +104,12 @@ exports.handler = async (event, context) => {
             case 'get_page':
                 // ページ詳細を取得
                 const { pageId } = body;
-                
-                const page = await notion.pages.retrieve({ 
-                    page_id: pageId 
+
+                const page = await notion.pages.retrieve({
+                    page_id: pageId
                 });
-                
-                const blocks = await notion.blocks.children.list({ 
+
+                const blocks = await notion.blocks.children.list({
                     block_id: pageId,
                     page_size: 100
                 });
@@ -133,13 +133,13 @@ exports.handler = async (event, context) => {
 
     } catch (error) {
         console.error('Notion API Error:', error);
-        
+
         return {
             statusCode: 500,
             headers,
-            body: JSON.stringify({ 
+            body: JSON.stringify({
                 error: 'Failed to fetch from Notion',
-                message: error.message 
+                message: error.message
             }),
         };
     }
