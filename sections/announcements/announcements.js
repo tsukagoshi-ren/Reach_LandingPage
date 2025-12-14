@@ -11,7 +11,7 @@ class Announcements {
     constructor() {
         this.container = document.getElementById('announcements-container');
         this.loading = document.getElementById('announcements-loading');
-        this.databaseId = '2af5cd8cf06f80b5bb42fc72c87ef61d';
+        this.databaseId = '2c95cd8cf06f809281a0dbaca37e1642';
         this.apiEndpoint = '/.netlify/functions/notion-proxy';
     }
 
