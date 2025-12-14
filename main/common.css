@@ -1,42 +1,92 @@
 /**
- * 共通スタイル
+ * 共通スタイル - 熱狂テーマ
+ * カラーパレット：オレンジ〜赤〜アンバー系
  * 全セクションで使用する基本スタイル
  */
 
-/* CSS変数定義 */
+/* ========================================
+   カスタムフォント読み込み
+======================================== */
+@import url('https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap');
+
+/* ========================================
+   CSS変数定義 - 熱狂テーマ
+======================================== */
 :root {
-    --accent: #007bff;
-    --text: #333;
-    --muted: #6c757d;
-    --card: #ffffff;
-    --background: #f8f9fa;
-    --border: #dee2e6;
-    --font-main: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    /* メインカラー */
+    --primary: #F97316;        /* オレンジ */
+    --primary-dark: #EA580C;   /* ダークオレンジ */
+    --primary-light: #FB923C;  /* ライトオレンジ */
+    --accent: #EF4444;         /* 赤（アクセント） */
+    
+    /* グラデーション */
+    --gradient-primary: linear-gradient(135deg, #F97316, #EF4444);
+    --gradient-warm: linear-gradient(135deg, #FF6B35, #F7931E);
+    
+    /* テキストカラー */
+    --text: #1F2937;           /* メインテキスト */
+    --text-light: #4B5563;     /* サブテキスト */
+    --muted: #6B7280;          /* 薄いテキスト */
+    
+    /* 背景カラー */
+    --background: #FFFBEB;     /* アンバー50 */
+    --background-warm: #FFF7ED; /* オレンジ50 */
+    --card: #FFFFFF;
+    
+    /* ボーダー */
+    --border: #FED7AA;         /* オレンジ200 */
+    --border-light: #FEF3C7;   /* アンバー100 */
+    
+    /* シャドウ */
+    --shadow-sm: 0 2px 8px rgba(249, 115, 22, 0.08);
+    --shadow-md: 0 8px 24px rgba(249, 115, 22, 0.12);
+    --shadow-lg: 0 15px 40px rgba(249, 115, 22, 0.2);
+    
+    /* フォント */
+    --font-main: 'Zen Kaku Gothic New', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    
+    /* アニメーション */
+    --transition-fast: 0.2s ease;
+    --transition-normal: 0.3s ease;
+    --transition-slow: 0.5s ease;
 }
 
-/* リセット */
-* {
+/* ========================================
+   リセット & ベース
+======================================== */
+*,
+*::before,
+*::after {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
-/* 基本スタイル */
+html {
+    scroll-behavior: smooth;
+}
+
 body {
     font-family: var(--font-main);
     color: var(--text);
     line-height: 1.6;
     background: white;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
 }
 
-/* コンテナ */
+/* ========================================
+   コンテナ
+======================================== */
 .container {
     max-width: 1200px;
     margin: 0 auto;
     padding: 0 2rem;
 }
 
-/* セクション共通 */
+/* ========================================
+   セクション共通
+======================================== */
 section {
     padding: 5rem 0;
 }
@@ -44,69 +94,108 @@ section {
 .section-title {
     text-align: center;
     font-size: 2.5rem;
+    font-weight: 900;
     margin-bottom: 3rem;
     color: var(--text);
 }
 
-/* ボタン共通 */
+/* セクションタイトルにオレンジのアクセント */
+.section-title::after {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 4px;
+    background: var(--gradient-primary);
+    margin: 1rem auto 0;
+    border-radius: 2px;
+}
+
+/* ========================================
+   ボタン共通
+======================================== */
 .btn {
     display: inline-block;
-    padding: 0.75rem 1.5rem;
-    background: var(--accent);
+    padding: 0.875rem 1.75rem;
+    background: var(--gradient-primary);
     color: white;
     border: none;
-    border-radius: 6px;
+    border-radius: 50px;
     font-size: 1rem;
-    font-weight: 500;
+    font-weight: 600;
     text-decoration: none;
     cursor: pointer;
-    transition: all 0.3s ease;
+    transition: all var(--transition-normal);
+    box-shadow: var(--shadow-sm);
 }
 
 .btn:hover {
-    background: #0056b3;
     transform: translateY(-2px);
-    box-shadow: 0 4px 12px rgba(0, 123, 255, 0.3);
+    box-shadow: var(--shadow-md);
 }
 
-.btn-primary {
-    background: white;
-    color: var(--accent);
+.btn:active {
+    transform: translateY(0);
 }
 
-.btn-primary:hover {
-    background: #f8f9fa;
+.btn-outline {
+    background: transparent;
+    color: var(--primary);
+    border: 2px solid var(--primary);
+    box-shadow: none;
 }
 
-/* カード */
+.btn-outline:hover {
+    background: var(--primary);
+    color: white;
+}
+
+/* ========================================
+   カード共通
+======================================== */
 .card {
     background: var(--card);
-    border-radius: 12px;
+    border-radius: 16px;
     padding: 1.5rem;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
-    transition: all 0.3s ease;
+    border: 1px solid var(--border-light);
+    box-shadow: var(--shadow-sm);
+    transition: all var(--transition-normal);
 }
 
 .card:hover {
     transform: translateY(-4px);
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+    box-shadow: var(--shadow-md);
+    border-color: var(--border);
 }
 
-/* ローディング状態 */
-body.loading {
-    opacity: 0;
-    pointer-events: none;
+/* ========================================
+   テキストユーティリティ
+======================================== */
+.text-gradient {
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
 }
 
-body {
-    transition: opacity 0.3s ease;
+.text-primary {
+    color: var(--primary);
 }
 
-/* ユーティリティクラス */
+.text-accent {
+    color: var(--accent);
+}
+
+.text-muted {
+    color: var(--muted);
+}
+
 .text-center {
     text-align: center;
 }
 
+/* ========================================
+   マージン・パディングユーティリティ
+======================================== */
 .mt-1 { margin-top: 0.5rem; }
 .mt-2 { margin-top: 1rem; }
 .mt-3 { margin-top: 1.5rem; }
@@ -125,7 +214,41 @@ body {
 .p-4 { padding: 2rem; }
 .p-5 { padding: 3rem; }
 
-/* レスポンシブ */
+/* ========================================
+   ローディング状態
+======================================== */
+body.loading {
+    opacity: 0;
+    pointer-events: none;
+}
+
+body {
+    transition: opacity var(--transition-normal);
+}
+
+/* スピナー */
+.loading-spinner {
+    text-align: center;
+    padding: 2rem;
+}
+
+.spinner {
+    width: 40px;
+    height: 40px;
+    margin: 0 auto 1rem;
+    border: 3px solid var(--border-light);
+    border-top-color: var(--primary);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* ========================================
+   レスポンシブ
+======================================== */
 @media (max-width: 768px) {
     .container {
         padding: 0 1rem;
@@ -136,14 +259,25 @@ body {
     }
     
     .section-title {
-        font-size: 2rem;
+        font-size: 1.875rem;
         margin-bottom: 2rem;
     }
 }
 
-/* アクセシビリティ */
+/* ========================================
+   アクセシビリティ
+======================================== */
 :focus {
-    outline: 2px solid var(--accent);
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+}
+
+:focus:not(:focus-visible) {
+    outline: none;
+}
+
+:focus-visible {
+    outline: 2px solid var(--primary);
     outline-offset: 2px;
 }
 
@@ -159,20 +293,30 @@ body {
     border-width: 0;
 }
 
-/* スクロールバー */
+/* ========================================
+   スクロールバー（Webkit）
+======================================== */
 ::-webkit-scrollbar {
     width: 10px;
 }
 
 ::-webkit-scrollbar-track {
-    background: #f1f1f1;
+    background: #FEF3C7;
 }
 
 ::-webkit-scrollbar-thumb {
-    background: #888;
+    background: linear-gradient(180deg, #F97316, #FB923C);
     border-radius: 5px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-    background: #555;
+    background: linear-gradient(180deg, #EA580C, #F97316);
+}
+
+/* ========================================
+   セレクション
+======================================== */
+::selection {
+    background: rgba(249, 115, 22, 0.2);
+    color: var(--text);
 }
