@@ -9,8 +9,9 @@
 
 class CompanyNewsletter {
     constructor() {
-        this.container = document.getElementById('newsletter-container');
+        this.container = document.getElementById('newsletter-grid');
         this.databaseId = '2cc5cd8cf06f803faa66d81f93c3e04c';
+        // this.databaseId = 'YOUR_NEWSLETTER_DATABASE_ID'; // ローカル確認用
         this.apiEndpoint = '/.netlify/functions/notion-proxy';
     }
 
@@ -121,14 +122,14 @@ class CompanyNewsletter {
         const html = newsletters.map(item => {
             const date = this.formatDate(item.date);
             const typeIcon = this.getTypeIcon(item.type);
-            
+
             return `
                 <a href="${item.pageUrl}" target="_blank" rel="noopener noreferrer" class="newsletter-card">
                     <div class="newsletter-image ${item.coverImageUrl ? 'has-image' : 'no-image'}">
-                        ${item.coverImageUrl ? 
-                            `<img src="${item.coverImageUrl}" alt="${item.title}" loading="lazy">` : 
-                            ''
-                        }
+                        ${item.coverImageUrl ?
+                    `<img src="${item.coverImageUrl}" alt="${item.title}" loading="lazy">` :
+                    ''
+                }
                         <span class="newsletter-type">${typeIcon}</span>
                     </div>
                     <div class="newsletter-content">
