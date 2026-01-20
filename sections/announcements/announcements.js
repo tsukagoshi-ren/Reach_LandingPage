@@ -9,8 +9,9 @@
 
 class Announcements {
     constructor() {
-        this.container = document.getElementById('announcements-container');
+        this.container = document.getElementById('announcements-list');
         this.databaseId = '2c95cd8cf06f809281a0dbaca37e1642';
+        // this.databaseId = 'YOUR_ANNOUNCEMENTS_DATABASE_ID'; // ローカル確認用
         this.apiEndpoint = '/.netlify/functions/notion-proxy';
     }
 
@@ -117,11 +118,11 @@ class Announcements {
 
         const html = announcements.map(item => {
             const date = this.formatDate(item.date);
-            const linkHtml = item.link 
+            const linkHtml = item.link
                 ? `<a href="${item.link}" target="_blank" rel="noopener noreferrer" class="announcement-link">`
                 : '<div class="announcement-item">';
             const closingTag = item.link ? '</a>' : '</div>';
-            
+
             return `
                 ${linkHtml}
                     <span class="announcement-date">${date}</span>
