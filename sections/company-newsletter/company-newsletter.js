@@ -121,12 +121,14 @@ class CompanyNewsletter {
         const html = newsletters.map(item => {
             const date = this.formatDate(item.date);
             const typeIcon = this.getTypeIcon(item.type);
-            const coverImage = item.coverImageUrl || '/assets/images/default-cover.jpg';
             
             return `
                 <a href="${item.pageUrl}" target="_blank" rel="noopener noreferrer" class="newsletter-card">
-                    <div class="newsletter-image">
-                        <img src="${coverImage}" alt="${item.title}" loading="lazy" onerror="this.src='/assets/images/default-cover.jpg'">
+                    <div class="newsletter-image ${item.coverImageUrl ? 'has-image' : 'no-image'}">
+                        ${item.coverImageUrl ? 
+                            `<img src="${item.coverImageUrl}" alt="${item.title}" loading="lazy">` : 
+                            ''
+                        }
                         <span class="newsletter-type">${typeIcon}</span>
                     </div>
                     <div class="newsletter-content">
