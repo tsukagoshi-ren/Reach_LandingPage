@@ -11,7 +11,7 @@ class CompanyNewsletter {
     constructor() {
         this.container = document.getElementById('newsletter-container');
         this.loading = document.getElementById('newsletter-loading');
-        this.databaseId = 'YOUR_NEWSLETTER_DATABASE_ID'; // 要設定
+        this.databaseId = '2cc5cd8cf06f803faa66d81f93c3e04c'; // 要設定
         this.apiEndpoint = '/.netlify/functions/notion-proxy';
     }
 
