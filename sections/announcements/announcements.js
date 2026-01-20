@@ -10,7 +10,6 @@
 class Announcements {
     constructor() {
         this.container = document.getElementById('announcements-container');
-        this.loading = document.getElementById('announcements-loading');
         this.databaseId = '2c95cd8cf06f809281a0dbaca37e1642';
         this.apiEndpoint = '/.netlify/functions/notion-proxy';
     }
@@ -24,11 +23,6 @@ class Announcements {
      */
     async loadAnnouncements() {
         if (!this.container) return;
-
-        // ローディング表示
-        if (this.loading) {
-            this.loading.style.display = 'block';
-        }
 
         try {
             // データベースID未設定の場合はモックデータ
@@ -44,10 +38,6 @@ class Announcements {
         } catch (error) {
             console.error('お知らせの読み込みエラー:', error);
             this.container.innerHTML = '<p class="no-data">お知らせの読み込みに失敗しました</p>';
-        } finally {
-            if (this.loading) {
-                this.loading.style.display = 'none';
-            }
         }
     }
 
@@ -127,11 +117,11 @@ class Announcements {
 
         const html = announcements.map(item => {
             const date = this.formatDate(item.date);
-            const linkHtml = item.link
+            const linkHtml = item.link 
                 ? `<a href="${item.link}" target="_blank" rel="noopener noreferrer" class="announcement-link">`
                 : '<div class="announcement-item">';
             const closingTag = item.link ? '</a>' : '</div>';
-
+            
             return `
                 ${linkHtml}
                     <span class="announcement-date">${date}</span>

@@ -10,8 +10,7 @@
 class CompanyNewsletter {
     constructor() {
         this.container = document.getElementById('newsletter-container');
-        this.loading = document.getElementById('newsletter-loading');
-        this.databaseId = '2cc5cd8cf06f803faa66d81f93c3e04c'; // 要設定
+        this.databaseId = '2cc5cd8cf06f803faa66d81f93c3e04c';
         this.apiEndpoint = '/.netlify/functions/notion-proxy';
     }
 
@@ -24,11 +23,6 @@ class CompanyNewsletter {
      */
     async loadNewsletters() {
         if (!this.container) return;
-
-        // ローディング表示
-        if (this.loading) {
-            this.loading.style.display = 'block';
-        }
 
         try {
             // データベースID未設定の場合はモックデータ
@@ -44,10 +38,6 @@ class CompanyNewsletter {
         } catch (error) {
             console.error('社内報の読み込みエラー:', error);
             this.container.innerHTML = '<p class="no-data">社内報の読み込みに失敗しました</p>';
-        } finally {
-            if (this.loading) {
-                this.loading.style.display = 'none';
-            }
         }
     }
 
@@ -131,14 +121,12 @@ class CompanyNewsletter {
         const html = newsletters.map(item => {
             const date = this.formatDate(item.date);
             const typeIcon = this.getTypeIcon(item.type);
-
+            const coverImage = item.coverImageUrl || '/assets/images/default-cover.jpg';
+            
             return `
                 <a href="${item.pageUrl}" target="_blank" rel="noopener noreferrer" class="newsletter-card">
-                    <div class="newsletter-image ${item.coverImageUrl ? 'has-image' : 'no-image'}">
-                        ${item.coverImageUrl ?
-                    `<img src="${item.coverImageUrl}" alt="${item.title}" loading="lazy">` :
-                    ''
-                }
+                    <div class="newsletter-image">
+                        <img src="${coverImage}" alt="${item.title}" loading="lazy" onerror="this.src='/assets/images/default-cover.jpg'">
                         <span class="newsletter-type">${typeIcon}</span>
                     </div>
                     <div class="newsletter-content">
