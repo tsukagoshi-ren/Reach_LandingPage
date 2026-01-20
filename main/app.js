@@ -5,6 +5,10 @@
 
 class App {
     constructor() {
+        // index.html内の各セクション情報
+        // name: セクション名
+        // selector: index.htmlの挿入先
+        // class: セクションのJavaScriptクラス名
         this.sections = [
             {
                 name: 'header-navigation',
