@@ -2,8 +2,8 @@
  * 社内報セクションの動作制御
  * 機能：
  * - Notionから社内報データ取得
+ * - PageURLからカバー画像を自動取得
  * - カード形式で表示
- * - Notionページへのリンク
  * 場所：お知らせセクションの下
  */
 
@@ -11,7 +11,7 @@ class CompanyNewsletter {
     constructor() {
         this.container = document.getElementById('newsletter-container');
         this.loading = document.getElementById('newsletter-loading');
-        this.databaseId = 'YOUR_NEWSLETTER_DATABASE_ID'; // 要設定
+        this.databaseId = '2cc5cd8cf06f803faa66d81f93c3e04c'; // 要設定
         this.apiEndpoint = '/.netlify/functions/notion-proxy';
     }
 
@@ -24,7 +24,7 @@ class CompanyNewsletter {
      */
     async loadNewsletters() {
         if (!this.container) return;
-        
+
         // ローディング表示
         if (this.loading) {
             this.loading.style.display = 'block';
@@ -61,7 +61,7 @@ class CompanyNewsletter {
                 'Content-Type': 'application/json',
             },
             body: JSON.stringify({
-                action: 'query',
+                action: 'query_newsletter',  // カバー画像取得用のアクション
                 databaseId: this.databaseId,
                 page_size: 6
             })
@@ -75,7 +75,7 @@ class CompanyNewsletter {
     }
 
     /**
-     * データをパース
+     * データをパース（新しいプロパティ構成に対応）
      */
     parseData(data) {
         if (!data || !data.results) return [];
@@ -86,10 +86,10 @@ class CompanyNewsletter {
                 id: page.id,
                 title: this.getPropertyValue(props.Title || props.Name),
                 date: this.getPropertyValue(props.Date),
-                category: this.getPropertyValue(props.Category),
-                headline: this.getPropertyValue(props.Headline || props.Summary),
-                url: page.url,
-                notionUrl: this.getPropertyValue(props.NotionURL) || page.url
+                type: this.getPropertyValue(props.Type) || 'internal',
+                pageUrl: this.getPropertyValue(props.PageURL),
+                published: this.getPropertyValue(props.Published),
+                coverImageUrl: page.coverImageUrl || null  // notion-proxyで追加される
             };
         });
     }
@@ -110,13 +110,15 @@ class CompanyNewsletter {
                 return property.date?.start || null;
             case 'url':
                 return property.url || '';
+            case 'checkbox':
+                return property.checkbox || false;
             default:
                 return null;
         }
     }
 
     /**
-     * 社内報を表示
+     * 社内報を表示（シンプルなカード形式）
      */
     displayNewsletters(newsletters) {
         if (!this.container) return;
@@ -128,24 +130,37 @@ class CompanyNewsletter {
 
         const html = newsletters.map(item => {
             const date = this.formatDate(item.date);
-            const categoryClass = this.getCategoryClass(item.category);
-            
+            const typeIcon = this.getTypeIcon(item.type);
+            const coverImage = item.coverImageUrl || '/assets/images/default-cover.jpg';
+
             return `
-                <a href="${item.notionUrl}" target="_blank" rel="noopener noreferrer" class="newsletter-card">
-                    <div class="newsletter-header">
-                        <span class="newsletter-date">${date}</span>
-                        <span class="newsletter-category ${categoryClass}">${item.category || 'お知らせ'}</span>
+                <a href="${item.pageUrl}" target="_blank" rel="noopener noreferrer" class="newsletter-card">
+                    <div class="newsletter-image">
+                        <img src="${coverImage}" alt="${item.title}" loading="lazy" onerror="this.src='/assets/images/default-cover.jpg'">
+                        <span class="newsletter-type">${typeIcon}</span>
                     </div>
-                    <h3 class="newsletter-title">${item.title}</h3>
-                    <p class="newsletter-headline">${item.headline || ''}</p>
-                    <div class="newsletter-footer">
-                        <span class="read-more">Notionで読む →</span>
+                    <div class="newsletter-content">
+                        <h3 class="newsletter-title">${item.title}</h3>
+                        <span class="newsletter-date">${date}</span>
                     </div>
                 </a>
             `;
         }).join('');
 
         this.container.innerHTML = html;
+    }
+
+    /**
+     * タイプ別アイコンを取得
+     */
+    getTypeIcon(type) {
+        const icons = {
+            'internal': '📄',
+            'external': '🔗',
+            'shared': '👥',
+            'archive': '📦'
+        };
+        return icons[type] || '📄';
     }
 
     /**
@@ -161,21 +176,7 @@ class CompanyNewsletter {
     }
 
     /**
-     * カテゴリークラスを取得
-     */
-    getCategoryClass(category) {
-        const categoryMap = {
-            '経営': 'category-management',
-            '人事': 'category-hr',
-            '技術': 'category-tech',
-            'イベント': 'category-event',
-            'お知らせ': 'category-news'
-        };
-        return categoryMap[category] || 'category-default';
-    }
-
-    /**
-     * モックデータ
+     * モックデータ（新しい構成）
      */
     getMockData() {
         return [
@@ -183,25 +184,25 @@ class CompanyNewsletter {
                 id: '1',
                 title: '2024年新年号',
                 date: '2024-01-01',
-                category: '経営',
-                headline: '新年のご挨拶と今年の経営方針について',
-                notionUrl: 'https://notion.so/sample1'
+                type: 'internal',
+                pageUrl: 'https://notion.so/sample1',
+                coverImageUrl: null
             },
             {
                 id: '2',
                 title: '12月度 活動報告',
                 date: '2023-12-25',
-                category: 'イベント',
-                headline: '忘年会レポートと年末の振り返り',
-                notionUrl: 'https://notion.so/sample2'
+                type: 'external',
+                pageUrl: 'https://notion.so/sample2',
+                coverImageUrl: null
             },
             {
                 id: '3',
                 title: '新入社員紹介',
                 date: '2023-12-15',
-                category: '人事',
-                headline: '12月入社の新しい仲間をご紹介します',
-                notionUrl: 'https://notion.so/sample3'
+                type: 'internal',
+                pageUrl: 'https://notion.so/sample3',
+                coverImageUrl: null
             }
         ];
     }
