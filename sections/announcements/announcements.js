@@ -73,12 +73,15 @@ class Announcements {
 
         return data.results.map(page => {
             const props = page.properties;
+            const type = this.getPropertyValue(props.Type) || 'notice';
             return {
                 id: page.id,
                 title: this.getPropertyValue(props.Title || props.Name),
                 date: this.getPropertyValue(props.Date),
                 link: this.getPropertyValue(props.Link),
-                isNewsletter: this.getPropertyValue(props.Type) === 'newsletter',
+                type: type,
+                isNewsletter: type === 'newsletter',
+                isEvent: type === 'event',
                 url: page.url
             };
         });
@@ -106,6 +109,26 @@ class Announcements {
     }
 
     /**
+     * Type別のバッジスタイルを取得
+     */
+    getTypeBadge(type) {
+        const badges = {
+            'newsletter': {
+                text: '社内報',
+                class: 'badge-newsletter',
+                color: '#3b82f6'
+            },
+            'event': {
+                text: 'イベント',
+                class: 'badge-event',
+                color: '#8b5cf6'
+            },
+            'notice': null // デフォルトはバッジなし
+        };
+        return badges[type] || null;
+    }
+
+    /**
      * お知らせを表示
      */
     displayAnnouncements(announcements) {
@@ -123,13 +146,19 @@ class Announcements {
                 : '<div class="announcement-item">';
             const closingTag = item.link ? '</a>' : '</div>';
 
+            // Type別バッジを取得
+            const typeBadge = this.getTypeBadge(item.type);
+            const badgeHtml = typeBadge
+                ? `<span class="badge ${typeBadge.class}" style="background-color: ${typeBadge.color}">${typeBadge.text}</span>`
+                : '';
+
             return `
                 ${linkHtml}
                     <span class="announcement-date">${date}</span>
                     <span class="announcement-title">
                         ${item.title}
                         ${item.link ? '<span class="link-icon">🔗</span>' : ''}
-                        ${item.isNewsletter ? '<span class="badge">社内報</span>' : ''}
+                        ${badgeHtml}
                     </span>
                 ${closingTag}
             `;
@@ -157,24 +186,39 @@ class Announcements {
         return [
             {
                 id: '1',
-                title: '2024年1月度 社内報を公開しました',
-                date: '2024-01-15',
-                link: '#',
-                isNewsletter: true
+                title: '新年会開催のお知らせ',
+                date: '2024-01-20',
+                link: null,
+                type: 'event',
+                isNewsletter: false,
+                isEvent: true
             },
             {
                 id: '2',
-                title: '年末年始休業のお知らせ',
-                date: '2024-01-10',
-                link: null,
-                isNewsletter: false
+                title: '2024年1月度 社内報を公開しました',
+                date: '2024-01-15',
+                link: '#newsletter',
+                type: 'newsletter',
+                isNewsletter: true,
+                isEvent: false
             },
             {
                 id: '3',
                 title: 'システムメンテナンスのお知らせ',
+                date: '2024-01-10',
+                link: null,
+                type: 'notice',
+                isNewsletter: false,
+                isEvent: false
+            },
+            {
+                id: '4',
+                title: 'チームビルディング研修',
                 date: '2024-01-05',
                 link: null,
-                isNewsletter: false
+                type: 'event',
+                isNewsletter: false,
+                isEvent: true
             }
         ];
     }

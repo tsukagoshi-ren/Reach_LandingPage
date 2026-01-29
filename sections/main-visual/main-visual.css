@@ -44,12 +44,12 @@
 .hero-content {
     position: relative;
     z-index: 3;
-    max-width: 600px;
+    /* max-width: 600px; */
     color: white;
 }
 
 .hero-title {
-    font-size: 4rem;
+    font-size: 8rem;
     font-weight: 900;
     line-height: 0.9;
     margin-bottom: 1rem;
@@ -74,8 +74,8 @@
 /* Yourの筆記体スタイル（重なり効果） */
 .hero-title .your {
     color: #00bcd4;
-    font-size: 3.8rem;
-    font-weight: 400;
+    font-size: 9rem;
+    /* font-weight: 400; */
     font-style: italic;
     font-family: 'Brush Script MT', 'Lucida Handwriting', 'Dancing Script', cursive;
     display: inline-block;
@@ -83,7 +83,7 @@
     letter-spacing: 0.02em;
     position: relative;
     z-index: 3;
-    margin-right: 0.2em;
+    /* margin-right: 0.2em; */
     margin-left: -0.1em;
     text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
 }
@@ -97,7 +97,7 @@
     letter-spacing: 0.05em;
     position: relative;
     z-index: 1;
-    margin-left: -0.15em;
+    /* margin-left: -0.15em; */
 }
 
 .hero-subtitle {

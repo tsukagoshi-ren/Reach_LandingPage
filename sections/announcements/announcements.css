@@ -63,11 +63,26 @@
 .badge {
     display: inline-block;
     padding: 0.2rem 0.5rem;
-    background: var(--accent);
     color: white;
     font-size: 0.7rem;
     border-radius: 12px;
     font-weight: 600;
+    margin-left: 0.5rem;
+}
+
+.badge-newsletter {
+    background-color: #3b82f6;
+    /* ブルー */
+}
+
+.badge-event {
+    background-color: #8b5cf6;
+    /* パープル */
+}
+
+/* レガシー対応（旧バッジ） */
+.badge:not([class*="badge-"]) {
+    background: var(--accent);
 }
 
 /* ローディング */
@@ -87,7 +102,9 @@
 }
 
 @keyframes spin {
-    to { transform: rotate(360deg); }
+    to {
+        transform: rotate(360deg);
+    }
 }
 
 /* エラー表示 */
@@ -103,14 +120,14 @@
     .announcements {
         padding: 3rem 1rem;
     }
-    
+
     .announcement-item,
     .announcement-link {
         flex-direction: column;
         align-items: flex-start;
         gap: 0.25rem;
     }
-    
+
     .announcement-date {
         min-width: auto;
     }
