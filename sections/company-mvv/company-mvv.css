@@ -1,0 +1,313 @@
+/**
+ * MVV（Mission・Vision・Values）セクションのスタイル
+ * 表示内容：会社のミッション・ビジョン・価値観
+ * 場所：会社特徴セクションの後
+ */
+
+.mvv {
+    padding: 6rem 0;
+    background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+    position: relative;
+}
+
+.mvv::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="1" fill="%23cbd5e1" opacity="0.3"/></svg>') repeat;
+    background-size: 40px 40px;
+    pointer-events: none;
+}
+
+.mvv .container {
+    position: relative;
+    z-index: 1;
+}
+
+/* メインメッセージ */
+.mvv-hero {
+    text-align: center;
+    margin-bottom: 5rem;
+    padding: 2rem 0;
+}
+
+.hero-message h3 {
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 1.5rem;
+    line-height: 1.3;
+}
+
+.hero-message p {
+    font-size: 1.2rem;
+    color: var(--muted);
+    line-height: 1.8;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+/* Mission & Vision */
+.mv-container {
+    /* display: grid; */
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    margin-bottom: 5rem;
+    max-width: 1000px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.mission-card,
+.vision-card {
+    background: white;
+    padding: 2.5rem;
+    margin-bottom: 2rem;
+    border-radius: 16px;
+    box-shadow: 0 8px 32px rgba(26, 54, 93, 0.1);
+    position: relative;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.mission-card:hover,
+.vision-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 16px 48px rgba(26, 54, 93, 0.15);
+}
+
+.mission-card {
+    border-top: 4px solid #00bcd4;
+}
+
+.vision-card {
+    border-top: 4px solid #d3344f;
+}
+
+.mv-label {
+    font-size: 0.9rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    margin-bottom: 1.5rem;
+    text-transform: uppercase;
+}
+
+.mission-card .mv-label {
+    color: #00bcd4;
+}
+
+.vision-card .mv-label {
+    color: #d3344f;
+}
+
+.mv-content h4 {
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: var(--text);
+    margin-bottom: 1.5rem;
+    line-height: 1.3;
+}
+
+.mv-content p {
+    color: var(--muted);
+    line-height: 1.7;
+    font-size: 1rem;
+}
+
+/* Values */
+.values-section {
+    margin-bottom: 5rem;
+}
+
+.values-title {
+    text-align: center;
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 3rem;
+}
+
+.values-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.value-item {
+    background: white;
+    padding: 2rem;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 4px 16px rgba(26, 54, 93, 0.08);
+    transition: transform 0.3s ease;
+}
+
+.value-item:hover {
+    transform: translateY(-4px);
+}
+
+.value-icon {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    display: block;
+}
+
+.value-item h5 {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 1rem;
+}
+
+.value-item p {
+    color: var(--muted);
+    line-height: 1.6;
+    font-size: 0.9rem;
+}
+
+/* 代表メッセージ */
+.ceo-message {
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 3rem 2rem;
+    background: var(--gradient-hero);
+    border-radius: 20px;
+    color: white;
+    position: relative;
+    overflow: hidden;
+}
+
+.ceo-message::before {
+    content: '"';
+    position: absolute;
+    top: 1rem;
+    left: 2rem;
+    font-size: 4rem;
+    font-family: serif;
+    color: rgba(255, 255, 255, 0.2);
+}
+
+.ceo-message blockquote {
+    margin: 0;
+}
+
+.ceo-message p {
+    font-size: 1.2rem;
+    line-height: 1.8;
+    margin-bottom: 2rem;
+    position: relative;
+}
+
+.ceo-message cite {
+    font-style: normal;
+    font-size: 1rem;
+    opacity: 0.9;
+    font-weight: 600;
+}
+
+/* レスポンシブ対応 */
+@media (max-width: 768px) {
+    .mvv {
+        padding: 4rem 0;
+    }
+
+    .hero-message h3 {
+        font-size: 1.8rem;
+    }
+
+    .hero-message p {
+        font-size: 1.1rem;
+    }
+
+    .mv-container {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+        margin-bottom: 3rem;
+    }
+
+    .mission-card,
+    .vision-card {
+        padding: 2rem;
+    }
+
+    .mv-content h4 {
+        font-size: 1.5rem;
+    }
+
+    .values-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+
+    .ceo-message {
+        padding: 2rem 1.5rem;
+    }
+
+    .ceo-message p {
+        font-size: 1.1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero-message h3 {
+        font-size: 1.6rem;
+    }
+
+    .mv-content h4 {
+        font-size: 1.3rem;
+    }
+
+    .values-title {
+        font-size: 1.6rem;
+    }
+}
+
+/* アニメーション */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.mvv-hero,
+.mission-card,
+.vision-card,
+.value-item,
+.ceo-message {
+    animation: fadeInUp 0.8s ease forwards;
+}
+
+.mission-card {
+    animation-delay: 0.2s;
+}
+
+.vision-card {
+    animation-delay: 0.4s;
+}
+
+.value-item:nth-child(1) {
+    animation-delay: 0.6s;
+}
+
+.value-item:nth-child(2) {
+    animation-delay: 0.8s;
+}
+
+.value-item:nth-child(3) {
+    animation-delay: 1.0s;
+}
+
+.ceo-message {
+    animation-delay: 1.2s;
+}

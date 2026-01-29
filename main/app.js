@@ -6,9 +6,9 @@
 class App {
     constructor() {
         // index.html内の各セクション情報
-        // name: セクション名
+        // name: セクション名(フォルダ名)
         // selector: index.htmlの挿入先
-        // class: セクションのJavaScriptクラス名
+        // class: JavaScriptクラス名
         this.sections = [
             {
                 name: 'header-navigation',
@@ -20,10 +20,15 @@ class App {
                 selector: '#hero-container',
                 class: 'MainVisual'
             },
+            // {
+            //     name: 'company-features',
+            //     selector: '#features-container',
+            //     class: 'CompanyFeatures'
+            // },
             {
-                name: 'company-features',
-                selector: '#features-container',
-                class: 'CompanyFeatures'
+                name: 'company-mvv',
+                selector: '#mvv-container',
+                class: 'CompanyMVV'
             },
             {
                 name: 'announcements',
