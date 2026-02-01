@@ -1,115 +1,105 @@
 /**
- * MVVセクションの動作制御
+ * MVVセクションの動作制御（インパクトデザイン）
  * 機能：
  * - スクロール時のアニメーション
- * - インタラクション効果
- * 場所：会社特徴セクションの後
+ * - フル幅セクションの視覚効果
+ * 場所：メインビジュアルの直後
  */
 
 class CompanyMVV {
     constructor() {
         this.section = document.querySelector('.mvv');
-        this.cards = document.querySelectorAll('.mission-card, .vision-card, .value-item');
+        this.missionSection = document.querySelector('.mission-section');
+        this.visionSection = document.querySelector('.vision-section');
+        this.ceoMessage = document.querySelector('.ceo-message');
         this.hasAnimated = false;
     }
 
     init() {
-        this.setupScrollAnimation();
-        this.setupInteractions();
+        this.setupScrollAnimations();
+        this.setupParallaxEffects();
+        this.setupIntersectionObserver();
     }
 
     /**
-     * スクロール時のアニメーション
+     * スクロール時のアニメーション設定
      */
-    setupScrollAnimation() {
+    setupScrollAnimations() {
         const observerOptions = {
-            threshold: 0.2,
-            rootMargin: '0px 0px -50px 0px'
+            threshold: 0.3,
+            rootMargin: '0px 0px -100px 0px'
         };
 
         const observer = new IntersectionObserver((entries) => {
             entries.forEach((entry) => {
-                if (entry.isIntersecting && !this.hasAnimated) {
-                    this.triggerAnimations();
-                    this.hasAnimated = true;
+                if (entry.isIntersecting) {
+                    this.triggerSectionAnimation(entry.target);
                 }
             });
         }, observerOptions);
 
-        if (this.section) {
-            observer.observe(this.section);
-        }
+        // 各セクションを監視
+        if (this.missionSection) observer.observe(this.missionSection);
+        if (this.visionSection) observer.observe(this.visionSection);
+        if (this.ceoMessage) observer.observe(this.ceoMessage);
     }
 
     /**
-     * アニメーションを実行
+     * セクション別アニメーション実行
      */
-    triggerAnimations() {
-        // カードを順番にフェードイン
-        this.cards.forEach((card, index) => {
+    triggerSectionAnimation(section) {
+        if (section.classList.contains('animated')) return;
+
+        section.classList.add('animated');
+        
+        // セクション内の要素を順番にアニメーション
+        const elements = section.querySelectorAll('.mission-label, .vision-label, .mission-title, .vision-title, .mission-description, .vision-description');
+        
+        elements.forEach((element, index) => {
             setTimeout(() => {
-                card.style.opacity = '0';
-                card.style.transform = 'translateY(30px)';
+                element.style.opacity = '0';
+                element.style.transform = 'translateY(30px)';
                 
                 setTimeout(() => {
-                    card.style.transition = 'all 0.8s ease';
-                    card.style.opacity = '1';
-                    card.style.transform = 'translateY(0)';
+                    element.style.transition = 'all 0.8s ease';
+                    element.style.opacity = '1';
+                    element.style.transform = 'translateY(0)';
                 }, 50);
-            }, index * 150);
+            }, index * 200);
         });
     }
 
     /**
-     * インタラクション効果
+     * パララックス効果（軽微）
      */
-    setupInteractions() {
-        // カードホバー効果
-        this.cards.forEach(card => {
-            card.addEventListener('mouseenter', this.onCardHover);
-            card.addEventListener('mouseleave', this.onCardLeave);
-        });
-
-        // 代表メッセージのパララックス効果（軽微）
-        this.setupParallax();
-    }
-
-    /**
-     * カードホバー時の処理
-     */
-    onCardHover(event) {
-        const card = event.currentTarget;
-        card.style.transform = 'translateY(-8px) scale(1.02)';
-    }
-
-    /**
-     * カードマウスリーブ時の処理
-     */
-    onCardLeave(event) {
-        const card = event.currentTarget;
-        card.style.transform = 'translateY(0) scale(1)';
-    }
-
-    /**
-     * 軽微なパララックス効果
-     */
-    setupParallax() {
-        const ceoMessage = document.querySelector('.ceo-message');
-        if (!ceoMessage) return;
-
+    setupParallaxEffects() {
         let ticking = false;
 
         const updateParallax = () => {
             const scrolled = window.pageYOffset;
-            const sectionTop = this.section?.offsetTop || 0;
-            const sectionHeight = this.section?.offsetHeight || 0;
             
-            // セクションが画面内にある時のみ実行
-            if (scrolled + window.innerHeight > sectionTop && 
-                scrolled < sectionTop + sectionHeight) {
+            // ミッションセクションのパララックス
+            if (this.missionSection) {
+                const missionTop = this.missionSection.offsetTop;
+                const missionHeight = this.missionSection.offsetHeight;
                 
-                const yPos = (scrolled - sectionTop) * 0.1;
-                ceoMessage.style.transform = `translateY(${yPos}px)`;
+                if (scrolled + window.innerHeight > missionTop && 
+                    scrolled < missionTop + missionHeight) {
+                    const yPos = (scrolled - missionTop) * 0.1;
+                    this.missionSection.style.transform = `translateY(${yPos}px)`;
+                }
+            }
+            
+            // ビジョンセクションのパララックス（逆方向）
+            if (this.visionSection) {
+                const visionTop = this.visionSection.offsetTop;
+                const visionHeight = this.visionSection.offsetHeight;
+                
+                if (scrolled + window.innerHeight > visionTop && 
+                    scrolled < visionTop + visionHeight) {
+                    const yPos = (scrolled - visionTop) * -0.05;
+                    this.visionSection.style.transform = `translateY(${yPos}px)`;
+                }
             }
             
             ticking = false;
@@ -122,7 +112,60 @@ class CompanyMVV {
             }
         }, { passive: true });
     }
+
+    /**
+     * Intersection Observer による視覚効果
+     */
+    setupIntersectionObserver() {
+        const observerOptions = {
+            threshold: 0.5,
+            rootMargin: '0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    // セクションが表示されたときの処理
+                    entry.target.style.filter = 'none';
+                    entry.target.style.transform = 'scale(1)';
+                } else {
+                    // セクションが非表示になったときの処理
+                    entry.target.style.filter = 'blur(1px)';
+                    entry.target.style.transform = 'scale(0.98)';
+                }
+            });
+        }, observerOptions);
+
+        // 大きなセクションを監視
+        if (this.missionSection) observer.observe(this.missionSection);
+        if (this.visionSection) observer.observe(this.visionSection);
+    }
+
+    /**
+     * レスポンシブ対応のチェック
+     */
+    handleResize() {
+        // モバイルでは一部のエフェクトを無効化
+        const isMobile = window.innerWidth <= 768;
+        
+        if (isMobile) {
+            // モバイルではパララックスを無効化
+            if (this.missionSection) {
+                this.missionSection.style.transform = 'none';
+            }
+            if (this.visionSection) {
+                this.visionSection.style.transform = 'none';
+            }
+        }
+    }
 }
+
+// リサイズイベント
+window.addEventListener('resize', () => {
+    if (window.companyMVVInstance) {
+        window.companyMVVInstance.handleResize();
+    }
+});
 
 // エクスポート
 window.CompanyMVV = CompanyMVV;
