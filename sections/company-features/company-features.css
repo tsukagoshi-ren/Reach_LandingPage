@@ -42,6 +42,19 @@
 .feature-icon {
     font-size: 3rem;
     margin-bottom: 1rem;
+    animation: bounce 2s infinite;
+}
+
+.feature-card:nth-child(1) .feature-icon {
+    animation-delay: 0s;
+}
+
+.feature-card:nth-child(2) .feature-icon {
+    animation-delay: 0.2s;
+}
+
+.feature-card:nth-child(3) .feature-icon {
+    animation-delay: 0.4s;
 }
 
 .feature-title {
@@ -53,6 +66,16 @@
 .feature-description {
     color: var(--muted);
     line-height: 1.6;
+}
+
+/* アニメーション */
+@keyframes bounce {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
 }
 
 /* レスポンシブ対応 */
