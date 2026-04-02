@@ -11,6 +11,7 @@ class Announcements {
     constructor() {
         this.container = document.getElementById('announcements-list');
         this.databaseId = '2c95cd8cf06f809281a0dbaca37e1642';
+        // this.databaseId = 'YOUR_ANNOUNCEMENTS_DATABASE_ID'; // ローカル確認用
         this.apiEndpoint = '/.netlify/functions/notion-proxy';
     }
 
@@ -112,15 +113,15 @@ class Announcements {
      */
     getTypeBadge(type) {
         const badges = {
-            'newsletter': { 
-                text: '社内報', 
+            'newsletter': {
+                text: '社内報',
                 class: 'badge-newsletter',
-                color: '#3b82f6' 
+                color: '#3b82f6'
             },
-            'event': { 
-                text: 'イベント', 
+            'event': {
+                text: 'イベント',
                 class: 'badge-event',
-                color: '#8b5cf6' 
+                color: '#8b5cf6'
             },
             'notice': null // デフォルトはバッジなし
         };
@@ -140,17 +141,17 @@ class Announcements {
 
         const html = announcements.map(item => {
             const date = this.formatDate(item.date);
-            const linkHtml = item.link 
+            const linkHtml = item.link
                 ? `<a href="${item.link}" target="_blank" rel="noopener noreferrer" class="announcement-link">`
                 : '<div class="announcement-item">';
             const closingTag = item.link ? '</a>' : '</div>';
-            
+
             // Type別バッジを取得
             const typeBadge = this.getTypeBadge(item.type);
-            const badgeHtml = typeBadge 
+            const badgeHtml = typeBadge
                 ? `<span class="badge ${typeBadge.class}" style="background-color: ${typeBadge.color}">${typeBadge.text}</span>`
                 : '';
-            
+
             return `
                 ${linkHtml}
                     <span class="announcement-date">${date}</span>
