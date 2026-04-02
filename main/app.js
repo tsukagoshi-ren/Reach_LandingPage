@@ -1,14 +1,14 @@
 /**
  * メインアプリケーション
  * 全セクションの読み込みと初期化を管理
+ * 
+ * index.html内の各セクション情報
+ * name: セクション名(フォルダ名)
+ * selector: index.htmlの挿入先
+ * class: JavaScriptクラス名
  */
-
 class App {
     constructor() {
-        // index.html内の各セクション情報
-        // name: セクション名(フォルダ名)
-        // selector: index.htmlの挿入先
-        // class: JavaScriptクラス名
         this.sections = [
             {
                 name: 'header-navigation',

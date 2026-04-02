@@ -1,47 +1,25 @@
 <!--
-  ヘッダーナビゲーション - 熱狂テーマ
+  ヘッダーナビゲーション
   表示内容：
-  - 会社ロゴ / テキストロゴ（左側）
+  - 会社ロゴ（左側）
   - メニューリンク（右側）
-  - モバイルメニュー対応
-  場所：ページ最上部（固定）
+  場所：ページ最上部
 -->
-<header class="header" id="header">
+<header class="header">
     <nav class="nav">
         <!-- 会社ロゴ -->
         <a href="/" class="brand">
-            <!-- 画像ロゴがある場合 -->
-            <img src="assets/images/logo.png" alt="株式会社Reach" class="logo">
-
+            <img src="/assets/images/logo.png" alt="株式会社Reach" class="logo" aria-label="ホームへ戻る">
         </a>
-
+        
         <!-- ナビゲーションメニュー -->
-        <ul class="nav-links" id="nav-links">
-            <li>
-                <a href="#features">私たちの強み</a>
-            </li>
-            <li>
-                <a href="#announcements">お知らせ</a>
-            </li>
-            <li>
-                <a href="#newsletter">社内報</a>
-            </li>
-            <li>
-                <a href="#recruitment">採用情報</a>
-            </li>
-            <li>
-                <a href="#about">会社概要</a>
-            </li>
+        <ul class="nav-links">
+            <li><a href="#features">特徴</a></li>
+            <li><a href="#mvv">私たちの想い</a></li>
+            <li><a href="#announcements">お知らせ</a></li>
+            <li><a href="#newsletter">社内報</a></li>
+            <li><a href="#about">会社概要</a></li>
+            <li><a href="#recruitment">採用情報</a></li>
         </ul>
-
-        <!-- モバイルメニューボタン -->
-        <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="メニューを開く">
-            <span></span>
-            <span></span>
-            <span></span>
-        </button>
     </nav>
-
-    <!-- モバイルオーバーレイ -->
-    <div class="nav-overlay" id="nav-overlay"></div>
 </header>
